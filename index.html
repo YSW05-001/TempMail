@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Temp Mail - Material You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #D0BCFF;
+      --on-primary: #381E72;
+      --primary-container: #4F378B;
+      --on-primary-container: #EADDFF;
+      --secondary: #CCC2DC;
+      --on-secondary: #332D41;
+      --secondary-container: #4A4458;
+      --on-secondary-container: #E8DEF8;
+      --surface: #1C1B1F;
+      --surface-variant: #49454F;
+      --on-surface: #E6E1E5;
+      --on-surface-variant: #CAC4D0;
+      --outline: #938F99;
+      --outline-variant: #49454F;
+      --error: #F2B8B5;
+      --on-error: #601410;
+      --error-container: #8C1D18;
+      --on-error-container: #F9DEDC;
+      --success: #81C784;
+      --card: #2B2930;
+      --elevation-1: 0 1px 2px rgba(0,0,0,0.3), 0 1px 3px 1px rgba(0,0,0,0.15);
+      --elevation-2: 0 1px 2px rgba(0,0,0,0.3), 0 2px 6px 2px rgba(0,0,0,0.15);
+      --elevation-3: 0 4px 8px 3px rgba(0,0,0,0.15), 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+      background: var(--surface);
+      color: var(--on-surface);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 88px;
+    }
+
+    /* ===== App Bar ===== */
+    .app-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      padding: 16px 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .app-bar h1 {
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: 0.15px;
+    }
+
+    .provider-chip {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .provider-chip .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      flex-shrink: 0;
+    }
+
+    .provider-chip .dot.error {
+      background: var(--error);
+    }
+
+    /* ===== Email Card ===== */
+    .email-section {
+      padding: 20px 16px 8px;
+    }
+
+    .email-card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--elevation-1);
+    }
+
+    .email-label {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-weight: 500;
+    }
+
+    .email-address {
+      font-size: 1.15rem;
+      font-weight: 500;
+      word-break: break-all;
+      line-height: 1.4;
+      margin-bottom: 16px;
+      min-height: 28px;
+      color: var(--on-surface);
+    }
+
+    .email-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 20px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 0.1px;
+    }
+
+    .btn .material-icons-outlined {
+      font-size: 18px;
+    }
+
+    .btn-filled {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-filled:active {
+      transform: scale(0.97);
+    }
+
+    .btn-tonal {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    /* Format selector */
+    .format-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .format-chip {
+      padding: 6px 14px;
+      border-radius: 16px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--on-surface-variant);
+      transition: all 0.2s;
+    }
+
+    .format-chip.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: transparent;
+    }
+
+    .custom-input-wrap {
+      display: none;
+      margin-bottom: 14px;
+    }
+
+    .custom-input-wrap.show {
+      display: block;
+    }
+
+    .custom-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--outline);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .custom-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* ===== Inbox ===== */
+    .inbox-section {
+      padding: 8px 16px 20px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    .refresh-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 12px;
+    }
+
+    .refresh-btn .material-icons-outlined {
+      font-size: 18px;
+    }
+
+    .message-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .message-item {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      cursor: pointer;
+      transition: background 0.2s;
+      box-shadow: var(--elevation-1);
+      position: relative;
+    }
+
+    .message-item:active {
+      background: #3a3742;
+    }
+
+    .message-item.unread::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 16px;
+      bottom: 16px;
+      width: 4px;
+      background: var(--primary);
+      border-radius: 0 4px 4px 0;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .message-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .message-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .message-from {
+      font-weight: 500;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .message-time {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .message-subject {
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+
+    .message-preview {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--on-surface-variant);
+    }
+
+    .empty-state .icon-wrap {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: var(--surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-state .material-icons-outlined {
+      font-size: 32px;
+      opacity: 0.7;
+    }
+
+    /* ===== Bottom Nav ===== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface-variant);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(255,255,255,0.08);
+      z-index: 100;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: var(--on-surface-variant);
+      font-size: 0.7rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 8px 16px;
+      border-radius: 16px;
+      transition: color 0.2s;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-item .material-icons-outlined {
+      font-size: 24px;
+    }
+
+    /* ===== Modal / Detail ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 200;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 600px;
+      max-height: 92vh;
+      border-radius: 28px 28px 0 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      animation: slideUp 0.3s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .modal-header .back-btn {
+      background: none;
+      border: none;
+      color: var(--on-surface);
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+    }
+
+    .modal-header .back-btn .material-icons-outlined {
+      font-size: 24px;
+    }
+
+    .modal-title {
+      flex: 1;
+      font-size: 1.1rem;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .detail-meta {
+      margin-bottom: 20px;
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .meta-label {
+      color: var(--on-surface-variant);
+      min-width: 60px;
+    }
+
+    .email-body {
+      background: #fff;
+      color: #111;
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 200px;
+    }
+
+    .email-body iframe {
+      width: 100%;
+      min-height: 300px;
+      border: none;
+      background: white;
+    }
+
+    .email-body pre {
+      padding: 16px;
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #111;
+    }
+
+    .attachments {
+      margin-top: 16px;
+    }
+
+    .attachment-item {
+      background: var(--surface-variant);
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ===== History Page ===== */
+    .page {
+      display: none;
+    }
+    .page.active {
+      display: block;
+    }
+
+    .history-item {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--elevation-1);
+    }
+
+    .history-email {
+      font-size: 0.9rem;
+      word-break: break-all;
+    }
+
+    .history-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .btn-icon .material-icons-outlined {
+      font-size: 18px;
+    }
+
+    .btn-icon.danger {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* ===== Toast ===== */
+    .toast {
+      position: fixed;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      padding: 14px 24px;
+      border-radius: 24px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+      z-index: 300;
+      pointer-events: none;
+      box-shadow: var(--elevation-3);
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== Dialog ===== */
+    .dialog-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 250;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .dialog-overlay.active {
+      display: flex;
+    }
+
+    .dialog {
+      background: var(--card);
+      border-radius: 28px;
+      padding: 24px;
+      max-width: 340px;
+      width: 100%;
+      box-shadow: var(--elevation-3);
+      animation: dialogIn 0.25s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    @keyframes dialogIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .dialog h3 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .dialog p {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* ===== Status & Loading ===== */
+    .status-bar {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      text-align: center;
+      padding: 8px;
+    }
+
+    .loading-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255,255,255,0.25);
+      border-top-color: currentColor;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Help / About content */
+    .help-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 12px;
+      box-shadow: var(--elevation-1);
+    }
+
+    .help-card h3 {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .help-card h3 .material-icons-outlined {
+      font-size: 20px;
+      color: var(--primary);
+    }
+
+    .help-card p, .help-card li {
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .help-card ul {
+      padding-left: 18px;
+      margin-top: 8px;
+    }
+
+    .help-card li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- App Bar -->
+  <div class="app-bar">
+    <h1>Temp Mail</h1>
+    <div class="provider-chip">
+      <span class="dot" id="providerDot"></span>
+      <span id="providerName">-</span>
+    </div>
+  </div>
+
+  <!-- ========== PAGE: INBOX ========== -->
+  <div class="page active" id="page-inbox">
+    <div class="email-section">
+      <div class="email-card">
+        <div class="email-label">Alamat Email Sementara</div>
+        
+        <div class="format-row">
+          <button class="format-chip active" data-format="random" onclick="setFormat('random')">Acak</button>
+          <button class="format-chip" data-format="custom" onclick="setFormat('custom')">Custom</button>
+        </div>
+
+        <div class="custom-input-wrap" id="customInputWrap">
+          <input type="text" class="custom-input" id="customPrefix" placeholder="Masukkan prefix (contoh: namaku)" maxlength="20" autocomplete="off">
+        </div>
+
+        <div class="email-address" id="emailDisplay">Memuat...</div>
+        <div class="email-actions">
+          <button class="btn btn-filled" id="btnCopy" onclick="copyEmail()">
+            <span class="material-icons-outlined">content_copy</span> Salin
+          </button>
+          <button class="btn btn-tonal" id="btnGenerate" onclick="generateEmail()">
+            <span class="material-icons-outlined">refresh</span> Baru
+          </button>
+          <button class="btn btn-outline" onclick="refreshInbox(true)">
+            <span class="material-icons-outlined">sync</span> Refresh
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="inbox-section">
+      <div class="section-header">
+        <h2>Kotak Masuk</h2>
+        <button class="refresh-btn" onclick="refreshInbox(true)">
+          <span class="material-icons-outlined" id="refreshIcon">sync</span> Perbarui
+        </button>
+      </div>
+      <div class="message-list" id="messageList">
+        <div class="empty-state">
+          <div class="icon-wrap">
+            <span class="material-icons-outlined">inbox</span>
+          </div>
+          <p>Belum ada pesan.<br>Email akan muncul di sini secara otomatis.</p>
+        </div>
+      </div>
+      <div class="status-bar" id="statusText"></div>
+    </div>
+  </div>
+
+  <!-- ========== PAGE: HISTORY ========== -->
+  <div class="page" id="page-history">
+    <div class="inbox-section" style="padding-top:20px;">
+      <div class="section-header">
+        <h2>Riwayat Email</h2>
+        <button class="refresh-btn" id="btnClearHistory" onclick="confirmClearHistory()" style="display:none;">
+          <span class="material-icons-outlined">delete_sweep</span> Hapus Semua
+        </button>
+      </div>
+      <div id="historyList">
+        <div class="empty-state">
+          <div class="icon-wrap">
+            <span class="material-icons-outlined">history</span>
+          </div>
+          <p>Belum ada riwayat</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PAGE: ABOUT / HELP ========== -->
+  <div class="page" id="page-about">
+    <div class="inbox-section" style="padding-top:20px;">
+      <div class="help-card">
+        <h3><span class="material-icons-outlined">info</span> Tentang Aplikasi</h3>
+        <p>
+          Temp Mail Multi-Platform menggunakan beberapa layanan email sementara secara otomatis 
+          (mail.tm, mail.gw, Guerrilla Mail, 1secmail).<br><br>
+          Jika satu provider gagal, sistem akan beralih ke provider berikutnya secara otomatis.<br><br>
+          Data hanya disimpan di perangkat Anda (localStorage). Tidak ada akun atau password.
+        </p>
+      </div>
+
+      <div class="help-card">
+        <h3><span class="material-icons-outlined">build</span> Cara Mengatasi Masalah</h3>
+        <ul>
+          <li><strong>Email tidak terbuat:</strong> Tekan tombol "Baru". Aplikasi akan mencoba provider lain secara otomatis.</li>
+          <li><strong>Inbox kosong terus:</strong> Pastikan email sudah disalin dengan benar. Tunggu 10–30 detik, lalu tekan Refresh. Beberapa layanan membutuhkan waktu.</li>
+          <li><strong>Gagal salin:</strong> Pastikan browser mengizinkan clipboard. Atau tekan lama alamat email lalu pilih Salin manual.</li>
+          <li><strong>Provider error / CORS:</strong> Beberapa provider membatasi akses dari browser. Aplikasi akan otomatis pindah ke provider yang tersedia.</li>
+          <li><strong>Pesan tidak terbuka:</strong> Tutup modal lalu buka lagi. Jika masih gagal, buat email baru.</li>
+          <li><strong>Riwayat hilang:</strong> Data disimpan di localStorage browser. Membersihkan data situs akan menghapus riwayat.</li>
+        </ul>
+      </div>
+
+      <div class="help-card">
+        <h3><span class="material-icons-outlined">tips_and_updates</span> Tips Penggunaan</h3>
+        <ul>
+          <li>Gunakan format "Custom" jika situs menolak email acak yang terlalu random.</li>
+          <li>Inbox di-refresh otomatis setiap 12 detik.</li>
+          <li>Email temporary biasanya hanya aktif beberapa jam hingga 1 hari tergantung provider.</li>
+          <li>Jangan gunakan untuk data penting atau akun jangka panjang.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-page="inbox" onclick="switchPage('inbox', this)">
+      <span class="material-icons-outlined">inbox</span>
+      <span>Inbox</span>
+    </button>
+    <button class="nav-item" data-page="history" onclick="switchPage('history', this)">
+      <span class="material-icons-outlined">history</span>
+      <span>Riwayat</span>
+    </button>
+    <button class="nav-item" data-page="about" onclick="switchPage('about', this)">
+      <span class="material-icons-outlined">info</span>
+      <span>Info</span>
+    </button>
+  </nav>
+
+  <!-- Modal Detail Email -->
+  <div class="modal-overlay" id="emailModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <button class="back-btn" onclick="closeModal()">
+          <span class="material-icons-outlined">arrow_back</span>
+        </button>
+        <div class="modal-title" id="modalSubject">Subject</div>
+      </div>
+      <div class="modal-body">
+        <div class="detail-meta">
+          <div class="meta-row"><span class="meta-label">Dari</span> <span id="modalFrom">-</span></div>
+          <div class="meta-row"><span class="meta-label">Kepada</span> <span id="modalTo">-</span></div>
+          <div class="meta-row"><span class="meta-label">Tanggal</span> <span id="modalDate">-</span></div>
+        </div>
+        <div class="email-body" id="modalBody">
+          <p style="padding:16px;color:#666;">Memuat konten...</p>
+        </div>
+        <div class="attachments" id="modalAttachments"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Dialog -->
+  <div class="dialog-overlay" id="dialogOverlay">
+    <div class="dialog">
+      <h3 id="dialogTitle">Konfirmasi</h3>
+      <p id="dialogMessage">Apakah Anda yakin?</p>
+      <div class="dialog-actions">
+        <button class="btn btn-outline" id="dialogCancel">Batal</button>
+        <button class="btn btn-filled" id="dialogConfirm">Ya</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Berhasil</div>
+
+  <script>
+    // ==================== STATE ====================
+    let state = {
+      email: null,
+      provider: null,
+      token: null,
+      sid: null,
+      login: null,
+      domain: null,
+      accountId: null,
+      messages: [],
+      lastMessageIds: new Set(),
+      isGenerating: false,
+      isRefreshing: false,
+      refreshTimer: null,
+      format: 'random',
+      preferredProvider: null
+    };
+
+    const PROVIDERS = ['mailtm', 'mailgw', 'guerrilla', '1secmail'];
+
+    // ==================== UTILS ====================
+    function randomString(len = 12) {
+      const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+      let s = '';
+      for (let i = 0; i < len; i++) s += chars[Math.floor(Math.random() * chars.length)];
+      return s;
+    }
+
+    function showToast(msg = 'Berhasil') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function showDialog(title, message) {
+      return new Promise((resolve) => {
+        const overlay = document.getElementById('dialogOverlay');
+        document.getElementById('dialogTitle').textContent = title;
+        document.getElementById('dialogMessage').textContent = message;
+        overlay.classList.add('active');
+
+        const onConfirm = () => {
+          cleanup();
+          resolve(true);
+        };
+        const onCancel = () => {
+          cleanup();
+          resolve(false);
+        };
+        function cleanup() {
+          overlay.classList.remove('active');
+          document.getElementById('dialogConfirm').removeEventListener('click', onConfirm);
+          document.getElementById('dialogCancel').removeEventListener('click', onCancel);
+        }
+        document.getElementById('dialogConfirm').addEventListener('click', onConfirm);
+        document.getElementById('dialogCancel').addEventListener('click', onCancel);
+      });
+    }
+
+    function setStatus(text, isError = false) {
+      const el = document.getElementById('statusText');
+      el.textContent = text;
+      el.style.color = isError ? 'var(--error)' : 'var(--on-surface-variant)';
+    }
+
+    function updateProviderUI(name) {
+      document.getElementById('providerName').textContent = name || '-';
+      const dot = document.getElementById('providerDot');
+      if (name && name !== 'Gagal') {
+        dot.classList.remove('error');
+      } else {
+        dot.classList.add('error');
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatDate(d) {
+      if (!d) return '-';
+      try {
+        const date = new Date(d);
+        const now = new Date();
+        const diff = (now - date) / 1000;
+        if (diff < 60) return 'Baru saja';
+        if (diff < 3600) return Math.floor(diff / 60) + ' mnt';
+        if (diff < 86400) return Math.floor(diff / 3600) + ' jam';
+        return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      } catch {
+        return d;
+      }
+    }
+
+    function getInitial(str) {
+      if (!str) return '?';
+      return str.trim().charAt(0).toUpperCase();
+    }
+
+    // ==================== FORMAT ====================
+    function setFormat(fmt) {
+      state.format = fmt;
+      document.querySelectorAll('.format-chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.format === fmt);
+      });
+      document.getElementById('customInputWrap').classList.toggle('show', fmt === 'custom');
+    }
+
+    function getUsername() {
+      if (state.format === 'custom') {
+        const prefix = (document.getElementById('customPrefix').value || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+        if (prefix.length >= 3) return prefix + randomString(4);
+        return randomString(10);
+      }
+      return randomString(10);
+    }
+
+    // ==================== LOCAL STORAGE ====================
+    function saveHistory(email, provider) {
+      let hist = JSON.parse(localStorage.getItem('tm_history') || '[]');
+      hist = hist.filter(h => h.email !== email);
+      hist.unshift({ email, provider, time: Date.now() });
+      if (hist.length > 40) hist.length = 40;
+      localStorage.setItem('tm_history', JSON.stringify(hist));
+      renderHistory();
+    }
+
+    function deleteHistoryItem(email) {
+      let hist = JSON.parse(localStorage.getItem('tm_history') || '[]');
+      hist = hist.filter(h => h.email !== email);
+      localStorage.setItem('tm_history', JSON.stringify(hist));
+      renderHistory();
+      showToast('Riwayat dihapus');
+    }
+
+    async function confirmClearHistory() {
+      const ok = await showDialog('Hapus Semua Riwayat', 'Semua riwayat email akan dihapus permanen dari perangkat ini. Lanjutkan?');
+      if (!ok) return;
+      localStorage.removeItem('tm_history');
+      renderHistory();
+      showToast('Semua riwayat dihapus');
+    }
+
+    function renderHistory() {
+      const hist = JSON.parse(localStorage.getItem('tm_history') || '[]');
+      const box = document.getElementById('historyList');
+      const clearBtn = document.getElementById('btnClearHistory');
+
+      if (!hist.length) {
+        clearBtn.style.display = 'none';
+        box.innerHTML = `
+          <div class="empty-state">
+            <div class="icon-wrap"><span class="material-icons-outlined">history</span></div>
+            <p>Belum ada riwayat</p>
+          </div>`;
+        return;
+      }
+
+      clearBtn.style.display = 'flex';
+      box.innerHTML = hist.map(h => `
+        <div class="history-item">
+          <div style="min-width:0;flex:1;">
+            <div class="history-email">${escapeHtml(h.email)}</div>
+            <div style="font-size:0.75rem;color:var(--on-surface-variant);margin-top:2px;">${escapeHtml(h.provider)} · ${formatDate(h.time)}</div>
+          </div>
+          <div class="history-actions">
+            <button class="btn-icon" title="Salin" onclick="copyText('${escapeHtml(h.email)}')">
+              <span class="material-icons-outlined">content_copy</span>
+            </button>
+            <button class="btn-icon danger" title="Hapus" onclick="deleteHistoryItem('${escapeHtml(h.email)}')">
+              <span class="material-icons-outlined">delete</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== PROVIDERS ====================
+    async function createMailtm(base = 'https://api.mail.tm') {
+      const domRes = await fetch(base + '/domains?page=1');
+      if (!domRes.ok) throw new Error('Domain gagal');
+      const domData = await domRes.json();
+      const domain = domData['hydra:member']?.[0]?.domain;
+      if (!domain) throw new Error('Tidak ada domain');
+
+      const address = getUsername() + '@' + domain;
+      const password = randomString(16) + 'A1!';
+
+      const createRes = await fetch(base + '/accounts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ address, password })
+      });
+      if (!createRes.ok) throw new Error('Buat akun gagal');
+
+      const tokenRes = await fetch(base + '/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ address, password })
+      });
+      if (!tokenRes.ok) throw new Error('Token gagal');
+      const tokenData = await tokenRes.json();
+
+      return {
+        email: address,
+        token: tokenData.token,
+        accountId: tokenData.id,
+        provider: base.includes('mail.gw') ? 'mail.gw' : 'mail.tm',
+        apiBase: base
+      };
+    }
+
+    async function create1secmail() {
+      const res = await fetch('https://www.1secmail.com/api/v1/?action=genRandomMailbox&count=1');
+      if (!res.ok) throw new Error('1secmail gagal');
+      const data = await res.json();
+      if (!data || !data[0]) throw new Error('Tidak ada email');
+      const email = data[0];
+      const [login, domain] = email.split('@');
+      return { email, login, domain, provider: '1secmail' };
+    }
+
+    async function createGuerrilla() {
+      const res = await fetch('https://api.guerrillamail.com/ajax.php?f=get_email_address&lang=en');
+      if (!res.ok) throw new Error('Guerrilla gagal');
+      const data = await res.json();
+      if (!data.email_addr) throw new Error('Tidak ada email');
+      return { email: data.email_addr, sid: data.sid_token, provider: 'Guerrilla' };
+    }
+
+    // ==================== CORE ====================
+    async function tryCreate(index = 0) {
+      if (index >= PROVIDERS.length) throw new Error('Semua provider gagal');
+
+      const name = PROVIDERS[index];
+      setStatus('Mencoba ' + name + '...');
+
+      try {
+        let result;
+        if (name === 'mailtm') result = await createMailtm('https://api.mail.tm');
+        else if (name === 'mailgw') result = await createMailtm('https://api.mail.gw');
+        else if (name === '1secmail') result = await create1secmail();
+        else if (name === 'guerrilla') result = await createGuerrilla();
+
+        state.email = result.email;
+        state.provider = name;
+        state.token = result.token || null;
+        state.sid = result.sid || null;
+        state.login = result.login || null;
+        state.domain = result.domain || null;
+        state.accountId = result.accountId || null;
+        state.apiBase = result.apiBase || null;
+        state.lastMessageIds = new Set();
+
+        return result;
+      } catch (e) {
+        console.warn(name, e.message);
+        return tryCreate(index + 1);
+      }
+    }
+
+    async function generateEmail() {
+      if (state.isGenerating) return;
+      state.isGenerating = true;
+      document.getElementById('btnGenerate').disabled = true;
+      document.getElementById('emailDisplay').textContent = 'Membuat email...';
+      setStatus('Sedang membuat alamat baru...');
+
+      try {
+        const result = await tryCreate(0);
+        document.getElementById('emailDisplay').textContent = result.email;
+        updateProviderUI(result.provider);
+        saveHistory(result.email, result.provider);
+        state.messages = [];
+        renderMessages();
+        setStatus('Email siap digunakan');
+        startAutoRefresh();
+        showToast('Email baru dibuat');
+      } catch (e) {
+        document.getElementById('emailDisplay').textContent = 'Gagal membuat email';
+        updateProviderUI('Gagal');
+        setStatus('Semua provider gagal. Coba lagi nanti.', true);
+        showToast('Gagal membuat email');
+      } finally {
+        state.isGenerating = false;
+        document.getElementById('btnGenerate').disabled = false;
+      }
+    }
+
+    async function fetchMessages() {
+      if (!state.email) return [];
+
+      if (state.provider === 'mailtm' || state.provider === 'mailgw') {
+        const base = state.apiBase || 'https://api.mail.tm';
+        const res = await fetch(base + '/messages', {
+          headers: { Authorization: 'Bearer ' + state.token }
+        });
+        if (!res.ok) throw new Error('Gagal ambil pesan');
+        const data = await res.json();
+        return (data['hydra:member'] || []).map(m => ({
+          id: m.id,
+          from: m.from?.address || m.from?.name || 'Unknown',
+          to: (m.to || []).map(t => t.address).join(', ') || state.email,
+          subject: m.subject || '(Tanpa Subject)',
+          date: m.createdAt,
+          intro: m.intro || '',
+          seen: m.seen,
+          hasAttachments: m.hasAttachments
+        }));
+      }
+
+      if (state.provider === '1secmail') {
+        const res = await fetch(`https://www.1secmail.com/api/v1/?action=getMessages&login=\( {encodeURIComponent(state.login)}&domain= \){encodeURIComponent(state.domain)}`);
+        if (!res.ok) throw new Error('Gagal ambil pesan');
+        const data = await res.json();
+        return (data || []).map(m => ({
+          id: m.id,
+          from: m.from,
+          to: state.email,
+          subject: m.subject || '(Tanpa Subject)',
+          date: m.date,
+          intro: '',
+          seen: false,
+          hasAttachments: false
+        }));
+      }
+
+      if (state.provider === 'guerrilla') {
+        const res = await fetch(`https://api.guerrillamail.com/ajax.php?f=get_email_list&offset=0&sid_token=${encodeURIComponent(state.sid)}`);
+        if (!res.ok) throw new Error('Gagal ambil pesan');
+        const data = await res.json();
+        return (data.list || []).map(m => ({
+          id: m.mail_id,
+          from: m.mail_from,
+          to: state.email,
+          subject: m.mail_subject || '(Tanpa Subject)',
+          date: m.mail_timestamp ? new Date(m.mail_timestamp * 1000).toISOString() : '',
+          intro: m.mail_excerpt || '',
+          seen: m.mail_read == '1',
+          hasAttachments: false
+        }));
+      }
+      return [];
+    }
+
+    async function fetchMessageDetail(msg) {
+      if (state.provider === 'mailtm' || state.provider === 'mailgw') {
+        const base = state.apiBase || 'https://api.mail.tm';
+        const res = await fetch(`\( {base}/messages/ \){msg.id}`, {
+          headers: { Authorization: 'Bearer ' + state.token }
+        });
+        if (!res.ok) throw new Error('Gagal baca pesan');
+        const d = await res.json();
+        return {
+          subject: d.subject,
+          from: d.from?.address || d.from?.name || 'Unknown',
+          to: (d.to || []).map(t => t.address).join(', ') || state.email,
+          date: d.createdAt,
+          html: (d.html && d.html[0]) || null,
+          text: d.text || '',
+          attachments: d.attachments || []
+        };
+      }
+
+      if (state.provider === '1secmail') {
+        const res = await fetch(`https://www.1secmail.com/api/v1/?action=readMessage&login=\( {encodeURIComponent(state.login)}&domain= \){encodeURIComponent(state.domain)}&id=${msg.id}`);
+        if (!res.ok) throw new Error('Gagal baca pesan');
+        const d = await res.json();
+        return {
+          subject: d.subject,
+          from: d.from,
+          to: state.email,
+          date: d.date,
+          html: d.htmlBody || null,
+          text: d.textBody || d.body || '',
+          attachments: d.attachments || []
+        };
+      }
+
+      if (state.provider === 'guerrilla') {
+        const res = await fetch(`https://api.guerrillamail.com/ajax.php?f=fetch_email&email_id=\( {msg.id}&sid_token= \){encodeURIComponent(state.sid)}`);
+        if (!res.ok) throw new Error('Gagal baca pesan');
+        const d = await res.json();
+        return {
+          subject: d.mail_subject,
+          from: d.mail_from,
+          to: d.mail_recipient || state.email,
+          date: d.mail_timestamp ? new Date(d.mail_timestamp * 1000).toISOString() : '',
+          html: d.mail_body || null,
+          text: '',
+          attachments: []
+        };
+      }
+    }
+
+    async function refreshInbox(manual = false) {
+      if (!state.email || state.isRefreshing) return;
+      state.isRefreshing = true;
+      if (manual) {
+        setStatus('Memuat pesan...');
+        const icon = document.getElementById('refreshIcon');
+        if (icon) icon.style.animation = 'spin 0.8s linear infinite';
+      }
+
+      try {
+        const msgs = await fetchMessages();
+        const newIds = new Set(msgs.map(m => String(m.id)));
+        let hasNew = false;
+        for (const id of newIds) {
+          if (!state.lastMessageIds.has(id)) {
+            hasNew = true;
+            break;
+          }
+        }
+        state.lastMessageIds = newIds;
+        state.messages = msgs;
+        renderMessages();
+        setStatus(`Diperbarui · ${new Date().toLocaleTimeString('id-ID')}`);
+        if (hasNew && msgs.length > 0) {
+          showToast('Email baru diterima');
+        }
+      } catch (e) {
+        setStatus('Gagal memuat inbox', true);
+        console.error(e);
+      } finally {
+        state.isRefreshing = false;
+        const icon = document.getElementById('refreshIcon');
+        if (icon) icon.style.animation = '';
+      }
+    }
+
+    function renderMessages() {
+      const list = document.getElementById('messageList');
+      if (!state.messages.length) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <div class="icon-wrap"><span class="material-icons-outlined">inbox</span></div>
+            <p>Belum ada pesan.<br>Email akan muncul di sini secara otomatis.</p>
+          </div>`;
+        return;
+      }
+
+      list.innerHTML = state.messages.map((m, i) => `
+        <div class="message-item \( {m.seen ? '' : 'unread'}" onclick="openMessage( \){i})">
+          <div class="avatar">${getInitial(m.from)}</div>
+          <div class="message-content">
+            <div class="message-top">
+              <div class="message-from">${escapeHtml(m.from)}</div>
+              <div class="message-time">${formatDate(m.date)}</div>
+            </div>
+            <div class="message-subject">${escapeHtml(m.subject)}</div>
+            <div class="message-preview">${escapeHtml(m.intro || '')}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function openMessage(index) {
+      const msg = state.messages[index];
+      document.getElementById('modalSubject').textContent = msg.subject;
+      document.getElementById('modalFrom').textContent = msg.from;
+      document.getElementById('modalTo').textContent = msg.to || state.email;
+      document.getElementById('modalDate').textContent = formatDate(msg.date);
+      document.getElementById('modalBody').innerHTML = '<p style="padding:16px;color:#666;">Memuat konten...</p>';
+      document.getElementById('modalAttachments').innerHTML = '';
+      document.getElementById('emailModal').classList.add('active');
+
+      try {
+        const detail = await fetchMessageDetail(msg);
+        document.getElementById('modalFrom').textContent = detail.from;
+        document.getElementById('modalTo').textContent = detail.to;
+        document.getElementById('modalDate').textContent = formatDate(detail.date);
+
+        const bodyEl = document.getElementById('modalBody');
+        if (detail.html) {
+          const safeHtml = detail.html
+            .replace(/&/g, '&amp;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+          bodyEl.innerHTML = `<iframe sandbox="allow-same-origin allow-popups" srcdoc="${safeHtml}"></iframe>`;
+        } else {
+          bodyEl.innerHTML = `<pre>${escapeHtml(detail.text || 'Tidak ada konten')}</pre>`;
+        }
+
+        const attBox = document.getElementById('modalAttachments');
+        if (detail.attachments && detail.attachments.length) {
+          attBox.innerHTML = '<div style="font-weight:500;margin-bottom:8px;">Lampiran</div>' +
+            detail.attachments.map(a => `
+              <div class="attachment-item">
+                <span class="material-icons-outlined" style="font-size:18px;">attach_file</span>
+                ${escapeHtml(a.filename || a.name || 'file')}
+                <span style="color:var(--on-surface-variant);font-size:0.8rem;">(${a.size ? Math.round(a.size / 1024) + ' KB' : ''})</span>
+              </div>
+            `).join('');
+        }
+      } catch (e) {
+        document.getElementById('modalBody').innerHTML = `<p style="padding:16px;color:var(--error);">Gagal memuat pesan: ${escapeHtml(e.message)}</p>`;
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('emailModal').classList.remove('active');
+    }
+
+    // ==================== COPY ====================
+    async function copyEmail() {
+      if (!state.email) {
+        showToast('Belum ada email');
+        return;
+      }
+      await copyText(state.email);
+    }
+
+    async function copyText(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          showToast('Disalin ke clipboard');
+          return;
+        }
+      } catch (e) {}
+
+      // Fallback
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Disalin ke clipboard');
+      } catch (e) {
+        showToast('Gagal menyalin. Salin manual.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function startAutoRefresh() {
+      if (state.refreshTimer) clearInterval(state.refreshTimer);
+      state.refreshTimer = setInterval(() => refreshInbox(false), 12000);
+    }
+
+    function switchPage(page, el) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      if (el) el.classList.add('active');
+      else {
+        document.querySelector(`.nav-item[data-page="${page}"]`)?.classList.add('active');
+      }
+    }
+
+    // ==================== INIT ====================
+    window.onload = () => {
+      renderHistory();
+      generateEmail();
+    };
+
+    document.getElementById('emailModal').addEventListener('click', e => {
+      if (e.target.id === 'emailModal') closeModal();
+    });
+
+    // Close dialog on overlay click
+    document.getElementById('dialogOverlay').addEventListener('click', e => {
+      if (e.target.id === 'dialogOverlay') {
+        document.getElementById('dialogCancel').click();
+      }
+    });
+  </script>
+</body>
+</html>
